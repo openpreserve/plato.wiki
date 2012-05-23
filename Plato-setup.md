@@ -36,7 +36,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
 * Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
   <pre>
-   #under section [mysqld] 
+   #in the Server Section [mysqld] 
     max_allowed_packet = 128M
     max_sp_recursion_depth = 255
     thread_stack = 512K
