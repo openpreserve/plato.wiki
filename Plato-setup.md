@@ -41,3 +41,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
     max_sp_recursion_depth = 255
     thread_stack = 512K
   </pre> 
+* Restart MySQL server 
+
+***
+
