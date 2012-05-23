@@ -8,3 +8,5 @@ To setup the planning tool Plato on your local machine you need to follow severa
 ***
 
 ### Install and setup MySQL server 
+* Install MySQL 5 Server (tested on distribution 5.1.54)
+* Set UTF8 as a default encoding/collation. Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
