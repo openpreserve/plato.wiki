@@ -26,3 +26,18 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
    mysql> grant all privileges on platodb7.* to plato;
   </pre>
+* Create database platodb7test (this step is necessary to enable successful completion of the tests) 
+  <pre>
+   mysql> create database platodb7test;
+  </pre>
+* Grant all privileges on database platodb7test to user plato 
+  <pre>
+   mysql> grant all privileges on platodb7test.* to plato;
+  </pre>
+* Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
+  <pre>
+   #under section [mysqld] 
+    max_allowed_packet = 128M
+    max_sp_recursion_depth = 255
+    thread_stack = 512K
+  </pre> 
