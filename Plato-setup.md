@@ -7,4 +7,4 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ***
 
-## Install and setup MySQL server 
+### Install and setup MySQL server 
