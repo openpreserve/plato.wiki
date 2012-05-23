@@ -14,3 +14,15 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
     mysql -u root -p 
   </pre>
+* Create database user plato identified by password plato 
+  <pre>
+    mysql> create user plato identified by 'plato';
+  </pre>
+* Create database platodb7
+  <pre>
+   mysql> create database platodb7;
+  </pre>
+* Grant all privileges on database platodb7 to user plato 
+  <pre>
+   mysql> grant all privileges on platodb7.* to plato;
+  </pre>
