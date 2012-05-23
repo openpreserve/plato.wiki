@@ -44,4 +44,4 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Restart MySQL server 
 
 ***
-
+### Install and setup JBoss AS
