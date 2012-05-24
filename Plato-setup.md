@@ -2,7 +2,9 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 1. Install and setup MySQL server 
 2. Install and setup JBoss AS
-3. Build and deploy Plato
+3. Install and setup PicketLink 
+4. Build and deploy Plato
+5. Install required programs 
 
 
 ***
@@ -96,3 +98,21 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre> 
     &lt;driver name="mysql" module="com.mysql"/&gt;
   </pre>
+
+***
+Install and setup PicketLink 
+
+TODO 
+
+
+***
+Build and deploy 
+
+TODO
+
+
+***
+
+5. Install required programs 
+
+TODO
