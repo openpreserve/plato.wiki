@@ -166,11 +166,10 @@ To setup the planning tool Plato on your local machine you need to follow severa
                             &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
                             &lt;module-option name="hashEncoding" value="hex"/&gt;
                         &lt;/login-module&gt;
-                    &lt;/authentication&gt;
-                
+                    &lt;/authentication&gt;                
 &lt;/security-domain&gt;
                 &lt;security-domain name="sp" cache-type="default"&gt;
-                    &lt;authentication>
+                    &lt;authentication&gt;
                         &lt;login-module code="org.picketlink.identity.federation.bindings.jboss.auth.SAML2LoginModule" flag="required"/&gt;
                     &lt;/authentication&gt;
                 &lt;/security-domain&gt;
