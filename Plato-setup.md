@@ -211,3 +211,5 @@ Next steps are only if you will use Minimee services .
 
 * Install all tools you want to use.
 * Configure them by editing the files miniMEE-tool-configs.xml and miniMEE-actions.xml in the directory minimee/src/main/resources/data/services/
+
+***
