@@ -14,25 +14,25 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
     mysql -u root -p 
   </pre>
-* Create database user USER identified by password PASS 
+* Create database user plato identified by password plato. 
   <pre>
-    mysql> create user USER identified by 'PASS';
+    mysql> create user plato identified by 'plato';
   </pre>
 * Create database platodb7
   <pre>
    mysql> create database platodb7;
   </pre>
-* Grant all privileges on database platodb7 to user USER 
+* Grant all privileges on database platodb7 to user plato 
   <pre>
-   mysql> grant all privileges on platodb7.* to USER;
+   mysql> grant all privileges on platodb7.* to plato;
   </pre>
 * Create database platodb7test (this step is necessary to enable successful completion of the tests) 
   <pre>
    mysql> create database platodb7test;
   </pre>
-* Grant all privileges on database platodb7test to user USER 
+* Grant all privileges on database platodb7test to user plato 
   <pre>
-   mysql> grant all privileges on platodb7test.* to USER;
+   mysql> grant all privileges on platodb7test.* to plato;
   </pre>
 * Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
   <pre>
@@ -64,7 +64,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 </pre>
 * Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
 * JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
-* Add teh following datasource in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
+* Add the following datasource in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
  <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true&amp;connectionCollation=utf8_general_ci&amp;characterSetResults=utf8&amp;characterEncoding=UTF-8&lt;/connection-url&gt;
@@ -91,4 +91,8 @@ To setup the planning tool Plato on your local machine you need to follow severa
                         &lt;share-prepared-statements&gt;Ltrue&lt;/share-prepared-statements&gt;
                     &lt;/statement&gt;
                 &lt;/datasource&gt;
+  </pre>
+* Under drivers section add: 
+  <pre> 
+    &lt;driver name="mysql" module="com.mysql"/&gt;
   </pre>
