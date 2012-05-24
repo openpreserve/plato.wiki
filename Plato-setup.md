@@ -63,3 +63,32 @@ To setup the planning tool Plato on your local machine you need to follow severa
       &lt;/module&gt;
 </pre>
 * Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
+* JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
+* Add teh following datasource in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
+ <pre>
+&lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
+                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true&amp;connectionCollation=utf8_general_ci&amp;characterSetResults=utf8&amp;characterEncoding=UTF-8&lt;/connection-url&gt;
+                    &lt;driver&gt;mysql&lt;/driver&gt;
+                    &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
+                    &lt;pool&gt;
+                        &lt;min-pool-size&gt;1&lt;/min-pool-size&gt;
+                        &lt;max-pool-size&gt;20&lt;/max-pool-size&gt;
+                        &lt;prefill&gt;true&lt;/prefill&gt;
+                        &lt;use-strict-min&gt;false&lt;/use-strict-min&gt;
+                        &lt;flush-strategy&gt;FailingConnectionOnly&lt;/flush-strategy&gt;
+                    &lt;/pool&gt;
+                    &lt;security&gt;
+                        &lt;user-name&gt;plato&lt;/user-name&gt;
+                        &lt;password&gt;plato&lt;/password&gt;
+                    &lt;/security&gt;
+                    &lt;validation&gt;
+                        &lt;validate-on-match&gt;false&lt;/validate-on-match&gt;
+                        &lt;background-validation&gt;false&lt;/background-validation&gt;
+                        &lt;use-fast-fail&gt;false&lt;/use-fast-fail&gt;
+                    &lt;/validation&gt;
+                    &lt;statement&gt;
+                        &lt;prepared-statement-cache-size>500</prepared-statement-cache-size&gt;
+                        &lt;share-prepared-statements>true</share-prepared-statements&gt;
+                    &lt;/statement&gt;
+                &lt;/datasource&gt;
+  </pre>
