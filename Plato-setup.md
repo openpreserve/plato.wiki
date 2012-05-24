@@ -151,6 +151,30 @@ To setup the planning tool Plato on your local machine you need to follow severa
                          &lt;/dependencies&gt;
                     &lt;/module&gt;
  </pre>   
+* Go to the modules/org/picketlink/main directory and delete all jar files in it.
+* Download Picketlink 2.0.3.jars fro JBoss AS 7.1.x here : [http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip](http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip)
+* Copy all Picketlink 2.0.3 jars into modules/org/picketlink/main directory
+* In standalone.xml file add the following security-domains to the <subsystem xmlns="urn:jboss:domain:security:1.1">, <security-domains> . 
+  <pre> 
+   &lt;security-domain name="idp" cache-type="default"&gt;
+                    &lt;authentication&gt;
+                        &lt;login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required"&gt;
+                            &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
+                            &lt;module-option name="dsJndiName" value="java:jboss/datasources/platoDatasource"/&gt;
+                            &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=?"/&gt;
+                            &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=?"/&gt;
+                            &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
+                            &lt;module-option name="hashEncoding" value="hex"/&gt;
+                        &lt;/login-module&gt;
+                    &lt;/authentication&gt;
+                
+&lt;/security-domain&gt;
+                &lt;security-domain name="sp" cache-type="default"&gt;
+                    &lt;authentication>
+                        &lt;login-module code="org.picketlink.identity.federation.bindings.jboss.auth.SAML2LoginModule" flag="required"/&gt;
+                    &lt;/authentication&gt;
+                &lt;/security-domain&gt;
+
 ***
 ### Build and deploy 
 
