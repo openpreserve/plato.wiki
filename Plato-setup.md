@@ -52,8 +52,8 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
 * Add the following content to the module.xml file :
   <pre>
-    <?xml version="1.0" encoding="UTF-8"?>
-   <module xmlns="urn:jboss:module:1.0" name="com.mysql">
+    &lt?xml version="1.0" encoding="UTF-8"?&gt
+      &ltmodule xmlns="urn:jboss:module:1.0" name="com.mysql"&gt
      <resources>
        <resource-root path="mysql-connector-java-5.1.20-bin.jar"/>
      </resources>
