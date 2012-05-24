@@ -99,6 +99,11 @@ To setup the planning tool Plato on your local machine you need to follow severa
     &lt;driver name="mysql" module="com.mysql"/&gt;
   </pre>
 
+* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout=”300” to the deployment-scanner tag: 
+  <pre>
+   &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
+  </pre>
+
 ***
 ### Install and setup PicketLink 
 
@@ -154,7 +159,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Go to the modules/org/picketlink/main directory and delete all jar files in it.
 * Download Picketlink 2.0.3.jars fro JBoss AS 7.1.x here : [http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip](http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip)
 * Copy all Picketlink 2.0.3 jars into modules/org/picketlink/main directory
-* In standalone.xml file add the following security-domains to the <subsystem xmlns="urn:jboss:domain:security:1.1">, <security-domains> . 
+* In standalone.xml file add the following security-domains to the &lt;subsystem xmlns="urn:jboss:domain:security:1.1"&gt;, &lt;security-domains&gt; . 
   <pre> 
    &lt;security-domain name="idp" cache-type="default"&gt;
                     &lt;authentication&gt;
@@ -176,9 +181,25 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ***
 ### Build and deploy 
-
-TODO
-
+* Install maven version 3 .
+* Install git client .
+* Clone Plato source from the Github 
+  <pre>
+   git clone git@github.com:openplanets/plato.git
+  </pre>
+*Go into the plato folder and execute following commands : 
+  <pre>
+   mvn clean
+   mvn package -Dmaven.test.skip
+  </pre>
+* Copy the folder planningsuite-ear/target/planningsuite-ear into your JBoss deploy folder and rename it to planningsuite-ear.ear
+* Add a file named planningsuite-ear.ear.dodeploy to JBoss deploy folder
+* If your database is set up for the first time please edit the file planningsuite-ear.ear/META-INF/persistence.xml in your JBoss deploy folder, and set hibernate.hbm2dll.auto to create.
+This setting setups the database the right way. After the first JBoss startup please set it back to update again.
+* Copy the folder idp/target/idp into your JBoss deploy folder and rename it to idp.war.
+* Add a file named idp.war.dodeploy to JBoss deploy folder
+* If your database is set up for the first time please edit the file idp.war/WEB-INF/classes/META-INF/persistence.xml in your JBoss deploy folder, and set hibernate.hbm2dll.auto to create.
+This setting setups the database the right way. After the first JBoss startup please set it back to update again.
 
 ***
 
