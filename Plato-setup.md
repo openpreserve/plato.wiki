@@ -87,8 +87,8 @@ To setup the planning tool Plato on your local machine you need to follow severa
                         &lt;use-fast-fail&gt;false&lt;/use-fast-fail&gt;
                     &lt;/validation&gt;
                     &lt;statement&gt;
-                        &lt;prepared-statement-cache-size>500</prepared-statement-cache-size&gt;
-                        &lt;share-prepared-statements>true</share-prepared-statements&gt;
+                        &lt;prepared-statement-cache-size&gt;500&lt;/prepared-statement-cache-size&gt;
+                        &lt;share-prepared-statements&gt;Ltrue&lt;/share-prepared-statements&gt;
                     &lt;/statement&gt;
                 &lt;/datasource&gt;
   </pre>
