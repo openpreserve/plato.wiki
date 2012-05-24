@@ -100,19 +100,19 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
 
 ***
-Install and setup PicketLink 
+### Install and setup PicketLink 
 
 TODO 
 
 
 ***
-Build and deploy 
+### Build and deploy 
 
 TODO
 
 
 ***
 
-5. Install required programs 
+### Install required programs 
 
 TODO
