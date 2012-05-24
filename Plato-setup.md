@@ -102,9 +102,54 @@ To setup the planning tool Plato on your local machine you need to follow severa
 ***
 ### Install and setup PicketLink 
 
-TODO 
-
-
+* In modules/org/picketlink/main do the following changes to the module.xml file :
+   <pre> 
+    &lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
+                             &lt;resources&gt;
+                                      &lt;resource-root path="picketlink-fed-2.0.3.Final.jar"/&gt;
+                                      &lt;resource-root path="picketlink-bindings-2.0.3.Final.jar"/&gt;
+                                      &lt;resource-root path="picketlink-bindings-jboss-2.0.3.Final.jar"/&gt;
+                             &lt;/resources&gt;
+                             &lt;dependencies&gt;
+                                      &lt;module name="javax.api"/&gt;
+                                      &lt;module name="javax.security.auth.message.api"/&gt;
+                                      &lt;module name="javax.security.jacc.api"/&gt;
+                                      &lt;module name="javax.transaction.api"/&gt;
+                                      &lt;module name="javax.xml.bind.api"/&gt;
+                                      &lt;module name="javax.xml.stream.api"/&gt;
+                                      &lt;module name="javax.servlet.api"/&gt;
+                                      &lt;module name="org.jboss.common-core"/&gt;
+                                      &lt;module name="org.jboss.logging"/&gt;
+                                      &lt;module name="org.jboss.as.web"/&gt;
+                                      &lt;module name="org.jboss.security.xacml"/&gt;
+                                      &lt;module name="org.picketbox"/&gt;
+                                      &lt;module name="javax.xml.ws.api"/&gt;
+                                      &lt;module name="org.apache.log4j"/&gt;
+                                      &lt;module name="sun.jdk"/&gt;
+                             &lt;/dependencies&gt;
+                    &lt;/module&gt;
+  </pre>
+* In modules/sun/jdk/main edit module.xml file : 
+  &lt;module xmlns="urn:jboss:module:1.1" name="sun.jdk"&gt;
+                         &lt;resources&gt;
+                              ...
+                         &lt;/resources&gt;
+                         &lt;dependencies&gt;
+                              &lt;system export="true"&gt;
+                                   &lt;paths&gt;
+                                        ...
+                                        &lt;!-- Add this lines --&gt;
+                                        &lt;path name="javax/xml/crypto/dsig"/&gt;
+                                        &lt;path name="javax/xml/crypto"/&gt;
+                                        &lt;path name="javax/xml/crypto/dsig/dom"/&gt;
+                                        &lt;path name="javax/xml/crypto/dsig/keyinfo"/&gt;
+                                        &lt;path name="com/sun/org/apache/xml/internal/security/transforms/implementations"/&gt;
+                                        &lt;path name="org/jcp/xml/dsig/internal/dom"/&gt;                                       
+                                   &lt;/paths&gt;
+                              &lt;/system&gt;
+                         &lt;/dependencies&gt;
+                    &lt;/module&gt;
+ </pre>   
 ***
 ### Build and deploy 
 
