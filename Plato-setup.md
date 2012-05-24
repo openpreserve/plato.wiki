@@ -204,5 +204,10 @@ This setting setups the database the right way. After the first JBoss startup pl
 ***
 
 ### Install required programs 
+* Instal FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
+* Set environment variable FITS_HOME to install directory. 
 
-TODO
+Next steps are only if you will use Minimee services .
+
+* Install all tools you want to use.
+* Configure them by editing the files miniMEE-tool-configs.xml and miniMEE-actions.xml in the directory minimee/src/main/resources/data/services/
