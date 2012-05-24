@@ -130,6 +130,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                     &lt;/module&gt;
   </pre>
 * In modules/sun/jdk/main edit module.xml file : 
+  <pre>
   &lt;module xmlns="urn:jboss:module:1.1" name="sun.jdk"&gt;
                          &lt;resources&gt;
                               ...
