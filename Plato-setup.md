@@ -54,12 +54,12 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
     &lt;?xml version="1.0" encoding="UTF-8"?&gt;
       &lt;module xmlns="urn:jboss:module:1.0" name="com.mysql"&gt;
-     <resources>
-       <resource-root path="mysql-connector-java-5.1.20-bin.jar"/>
-     </resources>
-     <dependencies>
-       <module name="javax.api"/>
-     </dependencies>
-   </module>
+     &lt;resources&gt;
+       &lt;resource-root path="mysql-connector-java-5.1.20-bin.jar"/&gt;
+     &lt;/resources&gt;
+     &lt;dependencies&gt;
+       &lt;module name="javax.api"/&gt;
+     &lt;/dependencies&gt;
+   &lt;/module&gt;
 </pre>
  
