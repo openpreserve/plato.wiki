@@ -104,7 +104,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
    &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
   </pre>
 
-* Some of the pages in Plato use big forms which can cause problems (exceptions) when they are validated. To avoid this add following lines in standalone.xml after the <extensions>...</extensions> part. 
+* Some of the pages in Plato use big forms which can cause problems (exceptions) when they are validated. To avoid this add following lines in standalone.xml after the &lt;extensions&gt;...&lt;/extensions&gt; part. 
  <pre>
       &lt;system-properties&gt;
         &lt;property name="org.apache.tomcat.util.http.Parameters.MAX_COUNT" value="10000"/&gt;
