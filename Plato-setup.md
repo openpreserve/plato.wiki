@@ -174,7 +174,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                             &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
                             &lt;module-option name="dsJndiName" value="java:jboss/datasources/platoDatasource"/&gt;
                             &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=?"/&gt;
-                            &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=?"/&gt;
+                            &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=? and ur.user_id = u.id and ur.roles_id = r.id order by r.rolename"/&gt;
                             &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
                             &lt;module-option name="hashEncoding" value="hex"/&gt;
                         &lt;/login-module&gt;
@@ -197,8 +197,10 @@ To setup the planning tool Plato on your local machine you need to follow severa
 *Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
-   mvn package -Dmaven.test.skip
+   mvn package -Dsp.domain=[domain of service provider (plato/kbrowser/...)] -Didp.domain=[domain of identity provider] -Dmaven.test.skip
   </pre>
+
+
 * Copy the folder planningsuite-ear/target/planningsuite-ear into your JBoss deploy folder and rename it to planningsuite-ear.ear
 * Add a file named planningsuite-ear.ear.dodeploy to JBoss deploy folder
 * If your database is set up for the first time please edit the file planningsuite-ear.ear/META-INF/persistence.xml in your JBoss deploy folder, and set hibernate.hbm2dll.auto to create.
