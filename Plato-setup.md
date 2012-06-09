@@ -69,7 +69,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Add the following datasource in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
  <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
-                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true&amp;connectionCollation=utf8_general_ci&amp;characterSetResults=utf8&amp;characterEncoding=UTF-8&lt;/connection-url&gt;
+                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
                     &lt;driver&gt;mysql&lt;/driver&gt;
                     &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
                     &lt;pool&gt;
