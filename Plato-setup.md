@@ -99,7 +99,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
     &lt;driver name="mysql" module="com.mysql"/&gt;
   </pre>
 
-* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout=”300” to the deployment-scanner tag: 
+* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout="300" to the deployment-scanner tag: 
   <pre>
    &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
   </pre>
