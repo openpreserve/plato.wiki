@@ -113,7 +113,9 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ***
 ### Install and setup PicketLink 
-
+* Go to the modules/org/picketlink/main directory and delete all jar files in it.
+* Download Picketlink 2.0.3.jars fro JBoss AS 7.1.x here : [http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip](http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip)
+* Copy all Picketlink 2.0.3 jars into modules/org/picketlink/main directory
 * In modules/org/picketlink/main do the following changes to the module.xml file :
    <pre> 
     &lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
@@ -163,9 +165,6 @@ To setup the planning tool Plato on your local machine you need to follow severa
                          &lt;/dependencies&gt;
                     &lt;/module&gt;
  </pre>   
-* Go to the modules/org/picketlink/main directory and delete all jar files in it.
-* Download Picketlink 2.0.3.jars fro JBoss AS 7.1.x here : [http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip](http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip)
-* Copy all Picketlink 2.0.3 jars into modules/org/picketlink/main directory
 * In standalone.xml file add the following security-domains to the &lt;subsystem xmlns="urn:jboss:domain:security:1.1"&gt;, &lt;security-domains&gt; . 
   <pre> 
    &lt;security-domain name="idp" cache-type="default"&gt;
