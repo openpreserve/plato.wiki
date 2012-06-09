@@ -193,7 +193,12 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
    git clone git@github.com:openplanets/plato.git
   </pre>
-*Go into the plato folder and execute following commands : 
+* The required library flanagan is not included in a public maven repository, you have to add it manually.
+  Open a Command line shell, go into the plato/plato-model folder and execute the following command
+  <pre>
+     mvn install:install-file -DgroupId=flanagan -DartifactId=flanagan -Dversion=1.0 -Dfile=lib/flanagan.jar -Dpackaging=jar
+  </pre>
+* Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
    mvn package -Dsp.domain=[domain of service provider (plato/kbrowser/...)] -Didp.domain=[domain of identity provider] -Dmaven.test.skip
