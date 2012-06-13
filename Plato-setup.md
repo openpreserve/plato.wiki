@@ -86,8 +86,9 @@ To setup the planning tool Plato on your local machine you need to follow severa
 </pre>
 * Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
 * JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
-* Add the following datasources in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
-** for Planning Suite **
+* Add the following datasources in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section :
+
+  **For Planning Suite**
  <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
@@ -115,7 +116,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                     &lt;/statement&gt;
                 &lt;/datasource&gt;
   </pre>
-  **for IDP:**
+  **For IDP:**
   <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/idpdb?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
