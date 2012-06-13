@@ -68,7 +68,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 ***
 ### Install and setup JBoss AS
 
-* Download and install JBoss AS 7.1.0.Final. Because of some bugs Plato is currently not able to run on JBoss AS 7.1.1.Final. 
+* Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation)
 * Setup JBOSS_HOME variabale.
 * Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](a. http://dev.mysql.com/downloads/mirror.php?id=407824)
 * Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
@@ -87,6 +87,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
 * JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
 * Add the following datasources in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
+** for Planning Suite **
  <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
@@ -114,6 +115,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                     &lt;/statement&gt;
                 &lt;/datasource&gt;
   </pre>
+  **for IDP:**
   <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/idpdb?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
