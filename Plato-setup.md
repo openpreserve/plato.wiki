@@ -9,14 +9,26 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ***
 
-### Install and setup MySQL server 
+## Install and setup MySQL server 
 * Install MySQL 5 Server (tested on distribution 5.1.54)
 * Set UTF8 as a default encoding/collation. Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
+### Configuration
+* Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
+  <pre>
+   #in the Server Section [mysqld] 
+    max_allowed_packet = 128M
+    max_sp_recursion_depth = 255
+    thread_stack = 512K
+  </pre> 
+* Restart MySQL server 
 * Login as a root in MySQL 
   <pre>
     mysql -u root -p 
   </pre>
-* Create database user plato identified by password plato. 
+
+### Set up database for Planning Suite
+* Create database user plato identified by password 'plato'. 
+  **Choose a different password for production environments!**
   <pre>
     mysql> create user plato identified by 'plato';
   </pre>
@@ -36,14 +48,21 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
    mysql> grant all privileges on platodb7test.* to plato;
   </pre>
-* Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
+
+### Set up database for IDP
+**Choose a different password for production environments!**
+* Create a database user for IDP
   <pre>
-   #in the Server Section [mysqld] 
-    max_allowed_packet = 128M
-    max_sp_recursion_depth = 255
-    thread_stack = 512K
-  </pre> 
-* Restart MySQL server 
+    mysql> create user idp identified by 'idp';
+  </pre>
+* Create database idpdb
+  <pre>
+   mysql> create database idpdb;
+  </pre>
+* Grant all privileges on database idpdb to user idp 
+  <pre>
+   mysql> grant all privileges on idpdb.* to idp;
+  </pre>
 
 ***
 ### Install and setup JBoss AS
@@ -66,7 +85,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 </pre>
 * Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
 * JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
-* Add the following datasource in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
+* Add the following datasources in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section : 
  <pre>
 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
@@ -82,6 +101,33 @@ To setup the planning tool Plato on your local machine you need to follow severa
                     &lt;security&gt;
                         &lt;user-name&gt;plato&lt;/user-name&gt;
                         &lt;password&gt;plato&lt;/password&gt;
+                    &lt;/security&gt;
+                    &lt;validation&gt;
+                        &lt;validate-on-match&gt;false&lt;/validate-on-match&gt;
+                        &lt;background-validation&gt;false&lt;/background-validation&gt;
+                        &lt;use-fast-fail&gt;false&lt;/use-fast-fail&gt;
+                    &lt;/validation&gt;
+                    &lt;statement&gt;
+                        &lt;prepared-statement-cache-size&gt;500&lt;/prepared-statement-cache-size&gt;
+                        &lt;share-prepared-statements&gt;Ltrue&lt;/share-prepared-statements&gt;
+                    &lt;/statement&gt;
+                &lt;/datasource&gt;
+  </pre>
+  <pre>
+&lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
+                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/idpdb?useUnicode=true`&amp;`connectionCollation=utf8_general_ci`&amp;`characterSetResults=utf8`&amp;`characterEncoding=UTF-8&lt;/connection-url&gt;
+                    &lt;driver&gt;mysql&lt;/driver&gt;
+                    &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
+                    &lt;pool&gt;
+                        &lt;min-pool-size&gt;1&lt;/min-pool-size&gt;
+                        &lt;max-pool-size&gt;20&lt;/max-pool-size&gt;
+                        &lt;prefill&gt;true&lt;/prefill&gt;
+                        &lt;use-strict-min&gt;false&lt;/use-strict-min&gt;
+                        &lt;flush-strategy&gt;FailingConnectionOnly&lt;/flush-strategy&gt;
+                    &lt;/pool&gt;
+                    &lt;security&gt;
+                        &lt;user-name&gt;idp&lt;/user-name&gt;
+                        &lt;password&gt;idp&lt;/password&gt;
                     &lt;/security&gt;
                     &lt;validation&gt;
                         &lt;validate-on-match&gt;false&lt;/validate-on-match&gt;
@@ -171,7 +217,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                     &lt;authentication&gt;
                         &lt;login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required"&gt;
                             &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
-                            &lt;module-option name="dsJndiName" value="java:jboss/datasources/platoDatasource"/&gt;
+                            &lt;module-option name="dsJndiName" value="java:jboss/datasources/idpDatasource"/&gt;
                             &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=?"/&gt;
                             &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=? and ur.user_id = u.id and ur.roles_id = r.id order by r.rolename"/&gt;
                             &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
