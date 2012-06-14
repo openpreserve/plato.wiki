@@ -251,23 +251,28 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
-   mvn package -Dsp.domain=[domain of service provider (plato/kbrowser/...)] -Didp.domain=[domain of identity provider] -Dmaven.test.skip
+   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -Dmaven.test.skip
   </pre>
 
+* The generated artifacts are in the folder: planningsuite-ear/target/ 
+  As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
 
-* Copy the folder planningsuite-ear/target/planningsuite-ear into your JBoss deploy folder and rename it to planningsuite-ear.ear
-* Add a file named planningsuite-ear.ear.dodeploy to JBoss deploy folder
-* If your database is set up for the first time please edit the file planningsuite-ear.ear/META-INF/persistence.xml in your JBoss deploy folder, and set hibernate.hbm2dll.auto to create.
-This setting setups the database the right way. After the first JBoss startup please set it back to update again.
-* Copy the folder idp/target/idp into your JBoss deploy folder and rename it to idp.war.
-* Add a file named idp.war.dodeploy to JBoss deploy folder
-* If your database is set up for the first time please edit the file idp.war/WEB-INF/classes/META-INF/persistence.xml in your JBoss deploy folder, and set hibernate.hbm2dll.auto to create.
-This setting setups the database the right way. After the first JBoss startup please set it back to update again.
+* Copy planningsuite-ear.ear to your JBoss deploy folder
+* Copy idp/target/idp.war into your JBoss deploy folder.
+
+* NOTE: The Knowledge Browser depends on extra database objects to function properly.
+  If your database is set up for the first time, please:
+  * Edit the file planningsuite-ear/src/main/application/META-INF/persistence.xml and set hibernate.hbm2dll.auto to 'create'
+  * Generate plannginsuite-ear and deploy it to JBoss (like described above)
+  * Change hibernate.hbm2dll.auto back to 'update' (This is IMPORTANT, otherwise the database gets re-created with each start - and your data lost)
+  * Generate plannginsuite-ear once again and deploy it to JBoss 
+  
+  This setting setups the database the right way.
 
 ***
 
 ### Install required programs 
-* Instal FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
+* Install FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
 * Set environment variable FITS_HOME to install directory. 
 
 Next steps are only if you will use Minimee services .
