@@ -70,7 +70,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 * Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation)
 * Setup JBOSS_HOME variabale.
-* Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](a. http://dev.mysql.com/downloads/mirror.php?id=407824)
+* Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](http://dev.mysql.com/downloads/mirror.php?id=407824)
 * Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
 * Add the following content to the module.xml file :
   <pre>
