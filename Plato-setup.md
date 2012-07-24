@@ -249,6 +249,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
    mvn clean
    mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -Dmaven.test.skip
   </pre>
+_If you are building plato for local usage and test you can skip the maven parameters in the command above as they default to localhost_
 
 * The generated artifacts are in the folder: planningsuite-ear/target/ 
   As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
