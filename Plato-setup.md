@@ -28,10 +28,10 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
 
 ### Set up database for Planning Suite
-* Create database user plato identified by password 'plato'. 
+* Create database user 'plato'@'localhost' identified by password 'plato'. 
   **Choose a different password for production environments!**
   <pre>
-    mysql> create user plato identified by 'plato';
+    mysql> create user 'plato'@'localhost' identified by 'plato';
   </pre>
 * Create database platodb7
   <pre>
@@ -39,22 +39,22 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
 * Grant all privileges on database platodb7 to user plato 
   <pre>
-   mysql> grant all privileges on platodb7.* to plato;
+   mysql> grant all privileges on platodb7.* to 'plato'@'localhost';
   </pre>
 * Create database platodb7test (this step is necessary to enable successful completion of the tests) 
   <pre>
    mysql> create database platodb7test;
   </pre>
-* Grant all privileges on database platodb7test to user plato 
+* Grant all privileges on database platodb7test to user plato;
   <pre>
-   mysql> grant all privileges on platodb7test.* to plato;
+   mysql> grant all privileges on platodb7test.* to 'plato'@'localhost';
   </pre>
 
 ### Set up database for IDP
 **Choose a different password for production environments!**
 * Create a database user for IDP
   <pre>
-    mysql> create user idp identified by 'idp';
+    mysql> create user 'idp'@'localhost' identified by 'idp';
   </pre>
 * Create database idpdb
   <pre>
@@ -62,7 +62,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
 * Grant all privileges on database idpdb to user idp 
   <pre>
-   mysql> grant all privileges on idpdb.* to idp;
+   mysql> grant all privileges on idpdb.* to 'idp'@'localhost';
   </pre>
 
 ***
