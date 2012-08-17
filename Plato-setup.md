@@ -222,7 +222,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                         &lt;login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required"&gt;
                             &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
                             &lt;module-option name="dsJndiName" value="java:jboss/datasources/idpDatasource"/&gt;
-                            &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=? AND  status='ACTIVE'"/&gt;
+                            &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=? AND status='ACTIVE'"/&gt;
                             &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=? and ur.user_id = u.id and ur.roles_id = r.id order by r.rolename"/&gt;
                             &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
                             &lt;module-option name="hashEncoding" value="hex"/&gt;
