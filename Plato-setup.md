@@ -243,7 +243,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
    git clone git@github.com:openplanets/plato.git
   </pre>
-
+* Use the integration branch. 
 * Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
