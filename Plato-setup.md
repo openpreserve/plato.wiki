@@ -90,7 +90,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
   **For Planning Suite**
  <pre>
-&lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
+                &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
                     &lt;driver&gt;mysql&lt;/driver&gt;
                     &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
@@ -118,7 +118,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre>
   **For IDP:**
   <pre>
-&lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
+                &lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
                     &lt;connection-url&gt;jdbc:mysql://localhost:3306/idpdb?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
                     &lt;driver&gt;mysql&lt;/driver&gt;
                     &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
@@ -164,60 +164,24 @@ To setup the planning tool Plato on your local machine you need to follow severa
 ***
 ### Install and setup PicketLink 
 * Go to the modules/org/picketlink/main directory and delete all jar files in it.
-* Download Picketlink 2.0.3.jars fro JBoss AS 7.1.x here : [http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip](http://dl.dropbox.com/u/20060733/picketlink-jars-as7-2.0.3.Final.zip)
-* Copy all Picketlink 2.0.3 jars into modules/org/picketlink/main directory
+* Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
+[picketlink-jbas7-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/distribution/picketlink-jbas7/2.1.4.Final/picketlink-jbas7-2.1.4.Final.jar)
+* Copy both Picketlink 2.1.4 jars into modules/org/picketlink/main directory
 * In modules/org/picketlink/main do the following changes to the module.xml file :
    <pre> 
-    &lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
-                             &lt;resources&gt;
-                                      &lt;resource-root path="picketlink-fed-2.0.3.Final.jar"/&gt;
-                                      &lt;resource-root path="picketlink-bindings-2.0.3.Final.jar"/&gt;
-                                      &lt;resource-root path="picketlink-bindings-jboss-2.0.3.Final.jar"/&gt;
-                             &lt;/resources&gt;
-                             &lt;dependencies&gt;
-                                      &lt;module name="javax.api"/&gt;
-                                      &lt;module name="javax.security.auth.message.api"/&gt;
-                                      &lt;module name="javax.security.jacc.api"/&gt;
-                                      &lt;module name="javax.transaction.api"/&gt;
-                                      &lt;module name="javax.xml.bind.api"/&gt;
-                                      &lt;module name="javax.xml.stream.api"/&gt;
-                                      &lt;module name="javax.servlet.api"/&gt;
-                                      &lt;module name="org.jboss.common-core"/&gt;
-                                      &lt;module name="org.jboss.logging"/&gt;
-                                      &lt;module name="org.jboss.as.web"/&gt;
-                                      &lt;module name="org.jboss.security.xacml"/&gt;
-                                      &lt;module name="org.picketbox"/&gt;
-                                      &lt;module name="javax.xml.ws.api"/&gt;
-                                      &lt;module name="org.apache.log4j"/&gt;
-                                      &lt;module name="sun.jdk"/&gt;
-                             &lt;/dependencies&gt;
-                    &lt;/module&gt;
+&lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
+    &lt;resources&gt;
+        &lt;resource-root path="picketlink-core-2.1.4.Final.jar"/&gt;
+        &lt;resource-root path="picketlink-jbas7-2.1.4.Final.jar"/&gt;
+    &lt;/resources&gt;
+    &lt;dependencies&gt;
+        [...]
+    &lt;/dependencies&gt;
+&lt;/module&gt;
   </pre>
-* In modules/sun/jdk/main edit module.xml file : 
-  <pre>
-  &lt;module xmlns="urn:jboss:module:1.1" name="sun.jdk"&gt;
-                         &lt;resources&gt;
-                              ...
-                         &lt;/resources&gt;
-                         &lt;dependencies&gt;
-                              &lt;system export="true"&gt;
-                                   &lt;paths&gt;
-                                        ...
-                                        &lt;!-- Add this lines --&gt;
-                                        &lt;path name="javax/xml/crypto/dsig"/&gt;
-                                        &lt;path name="javax/xml/crypto"/&gt;
-                                        &lt;path name="javax/xml/crypto/dsig/dom"/&gt;
-                                        &lt;path name="javax/xml/crypto/dsig/keyinfo"/&gt;
-                                        &lt;path name="com/sun/org/apache/xml/internal/security/transforms/implementations"/&gt;
-                                        &lt;path name="org/jcp/xml/dsig/internal/dom"/&gt;                                       
-                                   &lt;/paths&gt;
-                              &lt;/system&gt;
-                         &lt;/dependencies&gt;
-                    &lt;/module&gt;
- </pre>   
 * In standalone.xml file add the following security-domains to the &lt;subsystem xmlns="urn:jboss:domain:security:1.1"&gt;, &lt;security-domains&gt; . 
   <pre> 
-   &lt;security-domain name="idp" cache-type="default"&gt;
+                &lt;security-domain name="idp" cache-type="default"&gt;
                     &lt;authentication&gt;
                         &lt;login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required"&gt;
                             &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
@@ -228,7 +192,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
                             &lt;module-option name="hashEncoding" value="hex"/&gt;
                         &lt;/login-module&gt;
                     &lt;/authentication&gt;                
-&lt;/security-domain&gt;
+                &lt;/security-domain&gt;
                 &lt;security-domain name="sp" cache-type="default"&gt;
                     &lt;authentication&gt;
                         &lt;login-module code="org.picketlink.identity.federation.bindings.jboss.auth.SAML2LoginModule" flag="required"/&gt;
@@ -254,8 +218,8 @@ _If you are building plato for local usage and test you can skip the maven param
 * The generated artifacts are in the folder: planningsuite-ear/target/ 
   As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
 
-* Copy planningsuite-ear.ear to your JBoss deploy folder
-* Copy idp/target/idp.war into your JBoss deploy folder.
+* Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deploy folder
+* Copy idp/target/idp.war to your JBoss deploy folder.
 
 * NOTE: The Knowledge Browser depends on extra database objects to function properly.
   If your database is set up for the first time, please:
