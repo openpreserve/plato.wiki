@@ -175,7 +175,21 @@ To setup the planning tool Plato on your local machine you need to follow severa
         &lt;resource-root path="picketlink-jbas7-2.1.4.Final.jar"/&gt;
     &lt;/resources&gt;
     &lt;dependencies&gt;
-        [...]
+        &lt;module name="javax.api"/&gt;
+        &lt;module name="javax.security.auth.message.api"/&gt;
+        &lt;module name="javax.security.jacc.api"/&gt;
+        &lt;module name="javax.transaction.api"/&gt;
+        &lt;module name="javax.xml.bind.api"/&gt;
+        &lt;module name="javax.xml.stream.api"/&gt;
+        &lt;module name="javax.servlet.api"/&gt;
+        &lt;module name="org.jboss.common-core"/&gt;
+        &lt;module name="org.jboss.logging"/&gt;
+        &lt;module name="org.jboss.as.web"/&gt;
+        &lt;module name="org.jboss.security.xacml"/&gt;
+        &lt;module name="org.picketbox"/&gt;
+        &lt;module name="javax.xml.ws.api"/&gt;
+        &lt;module name="org.apache.log4j"/&gt;
+        &lt;module name="org.apache.santuario.xmlsec"/&gt;
     &lt;/dependencies&gt;
 &lt;/module&gt;
   </pre>
