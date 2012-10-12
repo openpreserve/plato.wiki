@@ -33,21 +33,21 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre>
     mysql> create user 'plato'@'localhost' identified by 'plato';
   </pre>
-* Create database platodb7
+* Create database platodb
   <pre>
-   mysql> create database platodb7;
+   mysql> create database platodb;
   </pre>
-* Grant all privileges on database platodb7 to user plato 
+* Grant all privileges on database platodb to user plato 
   <pre>
-   mysql> grant all privileges on platodb7.* to 'plato'@'localhost';
+   mysql> grant all privileges on platodb.* to 'plato'@'localhost';
   </pre>
-* Create database platodb7test (this step is necessary to enable successful completion of the tests) 
+* Create database platodbtest (this step is necessary to enable successful completion of the tests) 
   <pre>
-   mysql> create database platodb7test;
+   mysql> create database platodbtest;
   </pre>
-* Grant all privileges on database platodb7test to user plato;
+* Grant all privileges on database platodbtest to user plato;
   <pre>
-   mysql> grant all privileges on platodb7test.* to 'plato'@'localhost';
+   mysql> grant all privileges on platodbtest.* to 'plato'@'localhost';
   </pre>
 
 ### Set up database for IDP
@@ -91,7 +91,7 @@ To setup the planning tool Plato on your local machine you need to follow severa
   **For Planning Suite**
  <pre>
                 &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
-                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb7?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
+                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
                     &lt;driver&gt;mysql&lt;/driver&gt;
                     &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
                     &lt;pool&gt;
@@ -225,9 +225,20 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
+   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;path to your Jboss Home used for tests&gt;
+  </pre>
+
+Where you have to replace <path to your JBoss Home used for tests> with the actual path to your JBoss server used for testing. 
+(To setup the test server make a copy of the already configured main instance and adjust the used databases and passwords in standalone.xml.)
+
+You could also skip tests by appending -Dmaven.test.skip, _but this is NOT recommended_
+
+  <pre>
+   mvn clean
    mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -Dmaven.test.skip
   </pre>
-_If you are building plato for local usage and test you can skip the maven parameters in the command above as they default to localhost_
+
+_If you are building plato for local usage and test you can skip the *.domain maven parameters in the command above as they default to localhost_
 
 * The generated artifacts are in the folder: planningsuite-ear/target/ 
   As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
