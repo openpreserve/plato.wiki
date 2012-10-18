@@ -225,10 +225,10 @@ To setup the planning tool Plato on your local machine you need to follow severa
 * Go into the plato folder and execute following commands : 
   <pre>
    mvn clean
-   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;path to your Jboss Home used for tests&gt;
+   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;JBOSS_HOME_TEST&gt;
   </pre>
 
-Where you have to replace <path to your JBoss Home used for tests> with the actual path to your JBoss server used for testing. 
+Where you have to replace &lt;JBOSS_HOME_TEST&gt; with the actual path to your local JBoss server used for testing. 
 (To setup the test server make a copy of the already configured main instance and adjust the used databases and passwords in standalone.xml.)
 
 You could also skip tests by appending -Dmaven.test.skip, _but this is NOT recommended_
