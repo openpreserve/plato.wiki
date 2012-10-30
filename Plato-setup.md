@@ -267,3 +267,8 @@ Next steps are only if you will use Minimee services .
 * Configure them by editing the files miniMEE-tool-configs.xml and miniMEE-actions.xml in the directory minimee/src/main/resources/data/services/
 
 ***
+
+### Configure Plato
+Some aspects of Plato can be configured using configuration files. See [Plato configuration](https://github.com/openplanets/plato/wiki/Plato-configuration) for further information.
+
+***
