@@ -1,14 +1,16 @@
-Plato can be configured through properties files in three locations:
+Plato can be configured through a properties file in three locations:
 
-1. ~/.plato
-2. /etc/plato
-3. classpath:/config
+1. At the user level at ~/.plato/configuration.properties
+2. At the system level at /etc/plato/configuration.properties
+3. Default values at classpath:config/configuration.properties
 
-The upper locations take precedence over the lower locations. Configuration can contain variables that reference, for example, OS-specific enfironment variables. See the Apache Commons Configuration [user guide](http://commons.apache.org/configuration/userguide/howto_basicfeatures.html) for further details.
+The upper locations take precedence over the lower locations. Configuration can contain variables that reference, for example, OS-specific environment variables. See the Apache Commons Configuration [user guide](http://commons.apache.org/configuration/userguide/howto_basicfeatures.html) for further details. You can change the location of the user or system configuration by providing configuration options during build.
+
+`mvn package -Dconfiguration.location.user=~/.plato -Dconfiguration.location.system=/etc/plato`
 
 ## Plato
 
-### filestorage.properties
+### Filestorage
 Plato stores binary data on the filesystem. You can define the location of the filestorage in this configuration file.
 
 Key | Default | Description
@@ -16,14 +18,15 @@ Key | Default | Description
 filestorage.path            | `${env\:JBOSS_HOME}/standalone/data/plato/filestorage` | Path to the file storage where files of plans (e.g. samples, experiment results, workflows) are stored.
 filestorage.repository.name | `plato` | Namespace for the object PID according to [Fedora Identifiers](https://wiki.duraspace.org/display/FEDORA36/Fedora+Identifiers).
 
-### mail.properties
+### Mail
 Key | Default | Description
 ----|---------|------------
 mail.from      | `plato@localhost` | Email address used as sender when sending mails
+mail.feedback  | `${mail.from}` | Email address where user feedback will be sent to
 mail.smtp.host | *emtpy* | SMTP server used for sending mails
 
-### tavernaserverssh.properties
-Planning experiments can be run on an external server over SSH. Plato will connect to the server with the provided username. The user is authenticated can either be authenticated with a private key or password.
+### Taverna server
+Planning experiments can be run on an external server over SSH. Plato will connect to the server with the provided username. The user can either be authenticated with a private key or password.
 
 1. If tavernaserver.ssh.privatekey.location is set, use the key with tavernaserver.ssh.privatekey.password as password.
 2. Otherwise if tavernaserver.ssh.password is set, use this password.
@@ -43,7 +46,7 @@ tavernaserver.ssh.password            | *empty*     | Password
 tavernaserver.ssh.server.cleanup      | `false`     | Clean up files on server after each command
 
 
-### connectorapi.properties
+### Connector API
 Key | Default | Description
 ----|---------|------------
 repository.endpoint | `http://localhost` | Endpoint URL for the repository
@@ -52,13 +55,13 @@ repository.password | `admin`            | Password of the repository
 
 ## IDP
 
-### mail.properties
+### Mail
 Key | Default | Description
 ----|---------|------------
 mail.from      | `plato@localhost` | Email address used as sender when sending mails
 mail.smtp.host | *emtpy* | SMTP server used for sending mails
 
-### idp.properties
+### Recaptcha
 Key | Default | Description
 ----|---------|------------
 recaptcha.publickey  | *A reCaptcha public key*  | Public key for the reCaptcha API
