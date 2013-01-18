@@ -9,11 +9,13 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ***
 
-## Install and setup MySQL server 
+## Prepare the Database
+
+### Install and setup MySQL server 
 * Install MySQL 5 Server (tested on distribution 5.1.54)
 * Set UTF8 as a default encoding/collation. Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
 
-### Configuration
+#### Configuration
 * Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
   <pre>
    #in the Server Section [mysqld] 
@@ -33,7 +35,7 @@ After you have run it
 you will find two new files in this directory: standalone.xml for your production environment, adjust it to your needs, and additionally standalone-test.xml.
 
 ***
-### Install and setup JBoss AS
+## Install and setup JBoss AS
 
 * Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation, until you want to replace the corresponding modules yourself)
 * Setup JBOSS_HOME variabale.
