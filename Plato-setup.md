@@ -69,7 +69,32 @@ To setup the planning tool Plato on your local machine you need to follow severa
 ### Install and setup JBoss AS
 
 * Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation)
-* Setup JBOSS_HOME variabale.
+* Setup JBOSS_HOME variable.
+* To allow uploads of big sample files, increase the transaction timeout  
+<pre>
+        &lt;subsystem xmlns="urn:jboss:domain:transactions:1.1"&gt;
+            &lt;core-environment&gt;
+                &lt;process-id&gt;
+                    &lt;uuid/&gt;
+                &lt;/process-id&gt;
+            &lt;/core-environment&gt;
+            &lt;recovery-environment socket-binding="txn-recovery-environment" status-socket-binding="txn-status-manager"/&gt;
+            &lt;coordinator-environment default-timeout="300"/&gt;
+        &lt;/subsystem&gt;
+</pre>
+
+* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout="300" to the deployment-scanner tag: 
+  <pre>
+   &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
+  </pre>
+
+* Some of the pages in Plato use big forms which can cause problems (exceptions) when they are validated. To avoid this add following lines in standalone.xml after the &lt;extensions&gt;...&lt;/extensions&gt; part. 
+ <pre>
+      &lt;system-properties&gt;
+        &lt;property name="org.apache.tomcat.util.http.Parameters.MAX_COUNT" value="10000"/&gt;
+      &lt;/system-properties&gt;
+ </pre>
+
 * Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](http://dev.mysql.com/downloads/mirror.php?id=407824)
 * Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
 * Add the following content to the module.xml file :
@@ -148,18 +173,6 @@ To setup the planning tool Plato on your local machine you need to follow severa
   <pre> 
     &lt;driver name="mysql" module="com.mysql"/&gt;
   </pre>
-
-* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout="300" to the deployment-scanner tag: 
-  <pre>
-   &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
-  </pre>
-
-* Some of the pages in Plato use big forms which can cause problems (exceptions) when they are validated. To avoid this add following lines in standalone.xml after the &lt;extensions&gt;...&lt;/extensions&gt; part. 
- <pre>
-      &lt;system-properties&gt;
-        &lt;property name="org.apache.tomcat.util.http.Parameters.MAX_COUNT" value="10000"/&gt;
-      &lt;/system-properties&gt;
- </pre>
 
 ***
 ### Install and setup PicketLink 
