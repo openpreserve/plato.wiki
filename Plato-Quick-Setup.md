@@ -13,7 +13,8 @@ To setup the planning tool Plato on your local machine you need to follow severa
 
 ### Install and setup MySQL server 
 * Install MySQL 5 Server (tested on distribution 5.1.54)
-* Set UTF8 as a default encoding/collation. Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
+* Set UTF8 as a default encoding/collation. 
+  Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
 
 #### Configuration
 * Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
@@ -38,23 +39,8 @@ you will find two new files in this directory: standalone.xml for your productio
 ## Install and setup JBoss AS
 
 * Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation, until you want to replace the corresponding modules yourself)
-* Setup JBOSS_HOME variabale.
-* Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](http://dev.mysql.com/downloads/mirror.php?id=407824)
-* Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
-* Add the following content to the module.xml file :
-  <pre>
-    &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-      &lt;module xmlns="urn:jboss:module:1.0" name="com.mysql"&gt;
-        &lt;resources&gt;
-          &lt;resource-root path="mysql-connector-java-5.1.20-bin.jar"/&gt;
-        &lt;/resources&gt;
-        &lt;dependencies&gt;
-          &lt;module name="javax.api"/&gt;
-        &lt;/dependencies&gt;
-      &lt;/module&gt;
-</pre>
-* Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
-
+* Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
+* Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
 * Copy the file standalone.xml you have generated during database setup to  [JBOSS_HOME]/standalone/configuration/standalone.xml
 
 ***
