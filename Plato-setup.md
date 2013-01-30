@@ -1,7 +1,7 @@
 ## Prepare the Database
 
 ### Install and setup MySQL server 
-1. Install MySQL 5 Server (tested on distribution 5.1.54)
+1. Install MySQL 5 Server (tested with version 5.1.54)
 2. Set UTF8 as a default encoding/collation. 
    Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
 3. Configuration
