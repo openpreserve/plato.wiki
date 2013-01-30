@@ -66,3 +66,9 @@ Key | Default | Description
 ----|---------|------------
 recaptcha.publickey  | *A reCaptcha public key*  | Public key for the reCaptcha API
 recaptcha.privatekey | *A reCaptcha private key* | Private key for the reCaptcha API
+
+
+### Minimee
+Key | Default | Description
+----|---------|------------
+minimee.home | | path to the minimee installation directory
