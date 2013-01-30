@@ -1,186 +1,45 @@
-To setup the planning tool Plato on your local machine you need to follow several steps: 
+## Prepare the Database
 
-1. Install and setup MySQL server 
-2. Install and setup JBoss AS
-3. Install and setup PicketLink 
-4. Build and deploy Plato
-5. Install required programs 
+### Install and setup MySQL server 
+1. Install MySQL 5 Server (tested on distribution 5.1.54)
+2. Set UTF8 as a default encoding/collation. 
+   Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
+3. Configuration
+   Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
+    <pre>
+     #in the Server Section [mysqld] 
+     max_allowed_packet = 128M
+     max_sp_recursion_depth = 255
+     thread_stack = 512K
+    </pre> 
+4. Restart MySQL server 
 
+### Setup Database for Planning Suite
+If you run Planning Suite and IDP on the same domain, you can use a predefined script:
 
-***
-
-## Install and setup MySQL server 
-* Install MySQL 5 Server (tested on distribution 5.1.54)
-* Set UTF8 as a default encoding/collation. Check appropriate MySQL 5.X reference manual for instruction on how to do this. There were some changes so it might not be the same for all versions. 
-
-### Configuration
-* Make the following changes in your MySQL config file (on Linux it is my.cnf and on Windows my.ini)
-  <pre>
-   #in the Server Section [mysqld] 
-    max_allowed_packet = 128M
-    max_sp_recursion_depth = 255
-    thread_stack = 512K
-  </pre> 
-* Restart MySQL server 
-* Login as a root in MySQL 
-  <pre>
-    mysql -u root -p 
-  </pre>
-
-### Set up database for Planning Suite
-* Create database user 'plato'@'localhost' identified by password 'plato'. 
-  **Choose a different password for production environments!**
-  <pre>
-    mysql> create user 'plato'@'localhost' identified by 'plato';
-  </pre>
-* Create database platodb
-  <pre>
-   mysql> create database platodb;
-  </pre>
-* Grant all privileges on database platodb to user plato 
-  <pre>
-   mysql> grant all privileges on platodb.* to 'plato'@'localhost';
-  </pre>
-* Create database platodbtest (this step is necessary to enable successful completion of the tests) 
-  <pre>
-   mysql> create database platodbtest;
-  </pre>
-* Grant all privileges on database platodbtest to user plato;
-  <pre>
-   mysql> grant all privileges on platodbtest.* to 'plato'@'localhost';
-  </pre>
-
-### Set up database for IDP
-**Choose a different password for production environments!**
-* Create a database user for IDP
-  <pre>
-    mysql> create user 'idp'@'localhost' identified by 'idp';
-  </pre>
-* Create database idpdb
-  <pre>
-   mysql> create database idpdb;
-  </pre>
-* Grant all privileges on database idpdb to user idp 
-  <pre>
-   mysql> grant all privileges on idpdb.* to 'idp'@'localhost';
-  </pre>
+1. Switch to the _tools_ directory, there you will find the script setup-database.sh.
+   It creates DB users and databases for IDP and Plato, and prepares a config file for your JBoss AS 7 server. 
+2. Run it via
+   `./setup-database.sh <MySQL root password> <Plato DB password> <IDP DB password>`
+3. You will find two new files in this directory: standalone.xml for your production environment, adjust it to your needs, and additionally standalone-test.xml - the configuration for your test server.
 
 ***
-### Install and setup JBoss AS
-
-* Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation)
-* Setup JBOSS_HOME variable.
-* To allow uploads of big sample files, increase the transaction timeout  
-<pre>
-        &lt;subsystem xmlns="urn:jboss:domain:transactions:1.1"&gt;
-            &lt;core-environment&gt;
-                &lt;process-id&gt;
-                    &lt;uuid/&gt;
-                &lt;/process-id&gt;
-            &lt;/core-environment&gt;
-            &lt;recovery-environment socket-binding="txn-recovery-environment" status-socket-binding="txn-status-manager"/&gt;
-            &lt;coordinator-environment default-timeout="300"/&gt;
-        &lt;/subsystem&gt;
-</pre>
-
-* Under &lt;subsystem xmlns="urn:jboss:domain:deployment-scanner:1.1"&gt; add the attribute deployment-timeout="300" to the deployment-scanner tag: 
-  <pre>
-   &lt;deployment-scanner path="deployments" relative-to="jboss.server.base.dir" scan-interval="5000" deployment-timeout="300"/&gt;
-  </pre>
-
-* Some of the pages in Plato use big forms which can cause problems (exceptions) when they are validated. To avoid this add following lines in standalone.xml after the &lt;extensions&gt;...&lt;/extensions&gt; part. 
- <pre>
-      &lt;system-properties&gt;
-        &lt;property name="org.apache.tomcat.util.http.Parameters.MAX_COUNT" value="10000"/&gt;
-      &lt;/system-properties&gt;
- </pre>
-
-* Download mysql-connector for java from here : [http://dev.mysql.com/downloads/mirror.php?id=407824](http://dev.mysql.com/downloads/mirror.php?id=407824)
-* Create a file module.xml in modules/com/mysql/main directory in JBOSS_HOME directory. 
-* Add the following content to the module.xml file :
-  <pre>
-    &lt;?xml version="1.0" encoding="UTF-8"?&gt;
-      &lt;module xmlns="urn:jboss:module:1.0" name="com.mysql"&gt;
-        &lt;resources&gt;
-          &lt;resource-root path="mysql-connector-java-5.1.20-bin.jar"/&gt;
-        &lt;/resources&gt;
-        &lt;dependencies&gt;
-          &lt;module name="javax.api"/&gt;
-        &lt;/dependencies&gt;
-      &lt;/module&gt;
-</pre>
-* Copy the file mysql-connector-java-5.1.20-bin.jar from the downloaded archive into this directory.
-* JBoss needs to know about the database so go to the standalone.xml in folder standalone/configuration. 
-* Add the following datasources in the &lt;subsystem xmlns="urn:jboss:domain:datasources:1.0"&lt;datasources&gt; section :
-
-  **For Planning Suite**
- <pre>
-                &lt;datasource jta="true" jndi-name="java:jboss/datasources/platoDatasource" pool-name="platoDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
-                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/platodb?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
-                    &lt;driver&gt;mysql&lt;/driver&gt;
-                    &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
-                    &lt;pool&gt;
-                        &lt;min-pool-size&gt;1&lt;/min-pool-size&gt;
-                        &lt;max-pool-size&gt;20&lt;/max-pool-size&gt;
-                        &lt;prefill&gt;true&lt;/prefill&gt;
-                        &lt;use-strict-min&gt;false&lt;/use-strict-min&gt;
-                        &lt;flush-strategy&gt;FailingConnectionOnly&lt;/flush-strategy&gt;
-                    &lt;/pool&gt;
-                    &lt;security&gt;
-                        &lt;user-name&gt;plato&lt;/user-name&gt;
-                        &lt;password&gt;plato&lt;/password&gt;
-                    &lt;/security&gt;
-                    &lt;validation&gt;
-                        &lt;validate-on-match&gt;false&lt;/validate-on-match&gt;
-                        &lt;background-validation&gt;false&lt;/background-validation&gt;
-                        &lt;use-fast-fail&gt;false&lt;/use-fast-fail&gt;
-                    &lt;/validation&gt;
-                    &lt;statement&gt;
-                        &lt;prepared-statement-cache-size&gt;500&lt;/prepared-statement-cache-size&gt;
-                        &lt;share-prepared-statements&gt;Ltrue&lt;/share-prepared-statements&gt;
-                    &lt;/statement&gt;
-                &lt;/datasource&gt;
-  </pre>
-  **For IDP:**
-  <pre>
-                &lt;datasource jta="true" jndi-name="java:jboss/datasources/idpDatasource" pool-name="idpDatasource" enabled="true" use-java-context="true" use-ccm="true"&gt;
-                    &lt;connection-url&gt;jdbc:mysql://localhost:3306/idpdb?useUnicode=true&amp;amp;connectionCollation=utf8_general_ci&amp;amp;characterSetResults=utf8&amp;amp;characterEncoding=UTF-8&lt;/connection-url&gt;
-                    &lt;driver&gt;mysql&lt;/driver&gt;
-                    &lt;transaction-isolation&gt;TRANSACTION_READ_COMMITTED&lt;/transaction-isolation&gt;
-                    &lt;pool&gt;
-                        &lt;min-pool-size&gt;1&lt;/min-pool-size&gt;
-                        &lt;max-pool-size&gt;20&lt;/max-pool-size&gt;
-                        &lt;prefill&gt;true&lt;/prefill&gt;
-                        &lt;use-strict-min&gt;false&lt;/use-strict-min&gt;
-                        &lt;flush-strategy&gt;FailingConnectionOnly&lt;/flush-strategy&gt;
-                    &lt;/pool&gt;
-                    &lt;security&gt;
-                        &lt;user-name&gt;idp&lt;/user-name&gt;
-                        &lt;password&gt;idp&lt;/password&gt;
-                    &lt;/security&gt;
-                    &lt;validation&gt;
-                        &lt;validate-on-match&gt;false&lt;/validate-on-match&gt;
-                        &lt;background-validation&gt;false&lt;/background-validation&gt;
-                        &lt;use-fast-fail&gt;false&lt;/use-fast-fail&gt;
-                    &lt;/validation&gt;
-                    &lt;statement&gt;
-                        &lt;prepared-statement-cache-size&gt;500&lt;/prepared-statement-cache-size&gt;
-                        &lt;share-prepared-statements&gt;Ltrue&lt;/share-prepared-statements&gt;
-                    &lt;/statement&gt;
-                &lt;/datasource&gt;
-  </pre>
-* Under drivers section add: 
-  <pre> 
-    &lt;driver name="mysql" module="com.mysql"/&gt;
-  </pre>
+## Install and setup JBoss AS 7
+1. Download and install JBoss AS 7.1.0.Final. 
+   You can use JBoss AS 7.1.1.Final, but there are [issues with the included JSF implementation] (https://issues.jboss.org/browse/AS7-4366), so you have to replace the corresponding modules yourself.
+2. Copy the file standalone.xml you have generated during database setup to  [JBOSS_HOME]/standalone/configuration/standalone.xml
 
 ***
+### Install MySQL Drivers
+1. Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
+2. Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
+
 ### Install and setup PicketLink 
-* Go to the modules/org/picketlink/main directory and delete all jar files in it.
-* Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
+1. Go to the modules/org/picketlink/main directory and delete all jar files in it.
+2. Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
 [picketlink-jbas7-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/distribution/picketlink-jbas7/2.1.4.Final/picketlink-jbas7-2.1.4.Final.jar)
-* Copy both Picketlink 2.1.4 jars into modules/org/picketlink/main directory
-* In modules/org/picketlink/main do the following changes to the module.xml file :
+3. Copy both Picketlink 2.1.4 jars into modules/org/picketlink/main directory
+4. In modules/org/picketlink/main do the following changes to the module.xml file :
    <pre> 
 &lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
     &lt;resources&gt;
@@ -206,82 +65,50 @@ To setup the planning tool Plato on your local machine you need to follow severa
     &lt;/dependencies&gt;
 &lt;/module&gt;
   </pre>
-* In standalone.xml file add the following security-domains to the &lt;subsystem xmlns="urn:jboss:domain:security:1.1"&gt;, &lt;security-domains&gt; . 
-  <pre> 
-                &lt;security-domain name="idp" cache-type="default"&gt;
-                    &lt;authentication&gt;
-                        &lt;login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required"&gt;
-                            &lt;module-option name="unauthenticatedIdentity" value="guest"/&gt;
-                            &lt;module-option name="dsJndiName" value="java:jboss/datasources/idpDatasource"/&gt;
-                            &lt;module-option name="principalsQuery" value="SELECT password FROM IdpUser WHERE username=? AND status='ACTIVE'"/&gt;
-                            &lt;module-option name="rolesQuery" value="SELECT r.rolename as Role, 'Roles' as RoleGroup FROM IdpUser u, IdpUser_IdpRole ur, IdpRole r WHERE u.username=? and ur.user_id = u.id and ur.roles_id = r.id order by r.rolename"/&gt;
-                            &lt;module-option name="hashAlgorithm" value="MD5"/&gt;
-                            &lt;module-option name="hashEncoding" value="hex"/&gt;
-                        &lt;/login-module&gt;
-                    &lt;/authentication&gt;                
-                &lt;/security-domain&gt;
-                &lt;security-domain name="sp" cache-type="default"&gt;
-                    &lt;authentication&gt;
-                        &lt;login-module code="org.picketlink.identity.federation.bindings.jboss.auth.SAML2LoginModule" flag="required"/&gt;
-                    &lt;/authentication&gt;
-                &lt;/security-domain&gt;
-
-***
-### Build and deploy 
-* Install maven version 3 .
-* Install git client .
-* Clone Plato source from the Github 
-  <pre>
-   git clone git@github.com:openplanets/plato.git
-  </pre>
-* Use the integration branch. 
-* Go into the plato folder and execute following commands : 
-  <pre>
-   mvn clean
-   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;JBOSS_HOME_TEST&gt;
-  </pre>
-
-Where you have to replace &lt;JBOSS_HOME_TEST&gt; with the actual path to your local JBoss server used for testing. 
-(To setup the test server make a copy of the already configured main instance and adjust the used databases and passwords in standalone.xml.)
-
-You could also skip tests by appending -Dmaven.test.skip, _but this is NOT recommended_
-
-  <pre>
-   mvn clean
-   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -Dmaven.test.skip
-  </pre>
-
-_If you are building plato for local usage and test you can skip the *.domain maven parameters in the command above as they default to localhost_
-
-* The generated artifacts are in the folder: planningsuite-ear/target/ 
-  As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
-
-* Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deploy folder
-* Copy idp/target/idp.war to your JBoss deploy folder.
-
-* NOTE: The Knowledge Browser depends on extra database objects to function properly.
-  If your database is set up for the first time, please:
-  * Edit the file planningsuite-ear/src/main/application/META-INF/persistence.xml and set hibernate.hbm2dll.auto to 'create'
-  * Generate plannginsuite-ear and deploy it to JBoss (like described above)
-  * Change hibernate.hbm2dll.auto back to 'update' (This is IMPORTANT, otherwise the database gets re-created with each start - and your data lost)
-  * Generate plannginsuite-ear once again and deploy it to JBoss 
-  
-  This setting setups the database the right way.
 
 ***
 
-### Install required programs 
+## Install required programs 
+### FITS
 * Install FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
 * Set environment variable FITS_HOME to install directory. 
 
-Next steps are only if you will use Minimee services .
-
-* Install all tools you want to use.
-* Configure them by editing the files miniMEE-tool-configs.xml and miniMEE-actions.xml in the directory minimee/src/main/resources/data/services/
-
-***
+### Optional: Minimee
+Only necessary, if you want to use Minimee services
+1. Install all tools you want to use on your server.
+2. Configure tool and services in the files tool-configs.xml and actions-config.xml.
+   You can find examples in minimee/src/main/resources/data/services/
 
 ### Configure Plato
 Some aspects of Plato can be configured using configuration files. See [Plato configuration](https://github.com/openplanets/plato/wiki/Plato-configuration) for further information.
 
 ***
+## Development
+
+### Setup Test Server
+To setup the test server make a copy of the already configured main instance, replace the standalone.xml with the generated standalone-test.xml, and rename it to standalone.xml.
+
+### Build and Deploy
+1. Install maven version 3 .
+2. Install git client
+3. Clone Plato source from the Github: <pre>git clone git@github.com:openplanets/plato.git</pre>
+4. Go into the folder plato and start the build process: 
+   <pre>mvn clean install -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;JBOSS_HOME_TEST&gt;</pre>
+  Parameters:
+  * sp.domain: the domain where Planning Suite will be available (defaults to _localhost_)
+  * idp.domain: the domain where your identity provider will be available(defaults to _localhost_)
+  * jbossHomeTest: the path to your local JBoss server  used for testing
+    Note: you can skip this parameter if you also skip all tests via _-DskipTests_
+  The generated artifacts are in the _target_ sub-folders of planningsuite-ear and idp
+  You have to use the war and ear files. (you cannot deploy the exploded archives, because there is a bug in the maven-war plugin)
+
+5. Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deployments folder
+6. Copy idp/target/idp.war to your JBoss deployments folder.
+
+NOTE: If your database is set up for the first time, you have to:
+
+1. Edit the file planningsuite-ear/src/main/application/META-INF/persistence.xml and set hibernate.hbm2dll.auto to _create_
+2. Generate plannginsuite-ear.ear and deploy it to JBoss (like described above)
+3. Change hibernate.hbm2dll.auto back to _update_ 
+   This is **important**, otherwise the database gets re-created with each start - and your data gets lost
+4. Generate and deploy once again plannginsuite-ear.ear 
