@@ -77,7 +77,7 @@ If you run Planning Suite and IDP on the same domain, you can use a predefined s
 Only necessary, if you want to use Minimee services
 1. Install all tools you want to use on your server.
 2. Configure tool and services in the files tool-configs.xml and actions-config.xml.
-   You can find examples in minimee/src/main/resources/data/services/
+   You can find examples in `minimee/src/main/resources/data/services/`
 
 ### Configure Plato
 Some aspects of Plato can be configured using configuration files. See [Plato configuration](https://github.com/openplanets/plato/wiki/Plato-configuration) for further information.
