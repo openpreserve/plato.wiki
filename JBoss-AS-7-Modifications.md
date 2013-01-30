@@ -7,15 +7,15 @@ You could use JBoss AS 7.1.1.Final, but there are [issues with the included JSF 
 ## Modules
 
 ### MySQL:
-* Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
-* Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
+1. Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
+2. Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
 
 ### Install and setup PicketLink 
-* Go to the modules/org/picketlink/main directory and delete all jar files in it.
-* Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
+1. Go to the modules/org/picketlink/main directory and delete all jar files in it.
+2. Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
 [picketlink-jbas7-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/distribution/picketlink-jbas7/2.1.4.Final/picketlink-jbas7-2.1.4.Final.jar)
-* Copy both Picketlink 2.1.4 jars into modules/org/picketlink/main directory
-* In modules/org/picketlink/main do the following changes to the module.xml file :
+3. Copy both Picketlink 2.1.4 jars into modules/org/picketlink/main directory
+4. In modules/org/picketlink/main do the following changes to the module.xml file :
    <pre> 
 &lt;module xmlns="urn:jboss:module:1.1" name="org.picketlink"&gt;
     &lt;resources&gt;
