@@ -74,7 +74,8 @@ If you run Planning Suite and IDP on the same domain, you can use a predefined s
 * Set environment variable FITS_HOME to install directory. 
 
 ### Optional: Minimee
-Only necessary, if you want to use Minimee services
+Only necessary if you want to use Minimee services
+
 1. Install all tools you want to use on your server.
 2. Configure tool and services in the files tool-configs.xml and actions-config.xml.
    You can find examples in `minimee/src/main/resources/data/services/`
