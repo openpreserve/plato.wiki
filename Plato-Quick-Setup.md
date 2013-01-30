@@ -114,12 +114,12 @@ To setup the test server make a copy of the already configured main instance, re
   
 ***
 
-### Install required programs 
-## FITS
+## Install required programs 
+### FITS
 * Install FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
 * Set environment variable FITS_HOME to install directory. 
 
-## Minimee
+### Minimee
 Only necessary, if you want to use Minimee services
 * Install all tools you want to use on your server.
 * Configure tool and services in the files tool-configs.xml and actions-config.xml.
