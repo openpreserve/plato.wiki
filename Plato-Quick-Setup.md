@@ -26,24 +26,27 @@ To setup the planning tool Plato on your local machine you need to follow severa
   </pre> 
 * Restart MySQL server 
 
-### Set up database for Planning Suite
+### Setup Database for Planning Suite
+If you run Planning Suite and IDP on the same domain, you can use a predefined script:
 
-Switch to the _tools_ directory, there you will find the script setup-database.sh
+Switch to the _tools_ directory, there you will find the script setup-database.sh.
 It creates DB users and databases for IDP and Plato, and prepares a config file for your JBoss AS 7 server. 
-After you have run it
+After you have run it via
    `./setup-database.sh <MySql root password> <Plato DB password> <IDP DB password>`
 
-you will find two new files in this directory: standalone.xml for your production environment, adjust it to your needs, and additionally standalone-test.xml.
+you will find two new files in this directory: standalone.xml for your production environment, adjust it to your needs, and additionally standalone-test.xml - the configuration for your test server.
 
 ***
-## Install and setup JBoss AS
+## Install and setup JBoss AS 7
 
-* Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are issues with the included JSF implementation, until you want to replace the corresponding modules yourself)
-* Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
-* Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
+* Download and install JBoss AS 7.1.0.Final. (Do NOT use JBoss AS 7.1.1.Final, as there are [issues with the included JSF implementation] (https://issues.jboss.org/browse/AS7-4366), unless you want to replace the corresponding modules yourself)
 * Copy the file standalone.xml you have generated during database setup to  [JBOSS_HOME]/standalone/configuration/standalone.xml
 
 ***
+### Install MySQL Drivers
+* Download [MySQL Connector/J] (http://dev.mysql.com/downloads/connector/j)
+* Create a driver module as described in [Installing a JDBC driver as a module] (https://community.jboss.org/wiki/DataSourceConfigurationInAS7#Installing_a_JDBC_driver_as_a_module)
+
 ### Install and setup PicketLink 
 * Go to the modules/org/picketlink/main directory and delete all jar files in it.
 * Download Picketlink 2.1.4 jars for JBoss AS 7.1.x here: [picketlink-core-2.1.4.Final.jar](https://repository.jboss.org/nexus/content/groups/public/org/picketlink/picketlink-core/2.1.4.Final/picketlink-core-2.1.4.Final.jar) and 
@@ -76,58 +79,51 @@ you will find two new files in this directory: standalone.xml for your productio
 &lt;/module&gt;
   </pre>
 
-### Build and deploy 
+### Setup Test Server
+To setup the test server make a copy of the already configured main instance, replace the standalone.xml with the generated standalone-test.xml, and rename it to standalone.xml.
+
+## Build and Deploy 
 * Install maven version 3 .
 * Install git client .
 * Clone Plato source from the Github 
   <pre>
    git clone git@github.com:openplanets/plato.git
   </pre>
-* Use the integration branch. 
-* Go into the plato folder and execute following commands : 
+* Go into the folder plato and start the build process: 
   <pre>
-   mvn clean
-   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;JBOSS_HOME_TEST&gt;
+   mvn clean install -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -DjbossHomeTest=&lt;JBOSS_HOME_TEST&gt;
   </pre>
+  Parameters:
+  * sp.domain: the domain where Planning Suite will be available (defaults to _localhost_)
+  * idp.domain: the domain where your identity provider will be available(defaults to _localhost_)
+  * jbossHomeTest: the path to your local JBoss server  used for testing
+    Note: you can skip this parameter if you also skip all tests via _-DskipTests_
 
-Where you have to replace &lt;JBOSS_HOME_TEST&gt; with the actual path to your local JBoss server used for testing. 
-(To setup the test server make a copy of the already configured main instance and adjust the used databases and passwords in standalone.xml.)
+* The generated artifacts are in the sub-folder: planningsuite-ear/target/ 
+  You have to use the war and ear files. (you cannot deploy the exploded archives, because there is a bug in the maven-war plugin)
 
-You could also skip tests by appending -Dmaven.test.skip, _but this is NOT recommended_
+* Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deployments folder
+* Copy idp/target/idp.war to your JBoss deployments folder.
 
-  <pre>
-   mvn clean
-   mvn package -Dsp.domain=your.planningsuite.domain.org -Didp.domain=your.idp.domain.org -Dmaven.test.skip
-  </pre>
-
-_If you are building plato for local usage and test you can skip the *.domain maven parameters in the command above as they default to localhost_
-
-* The generated artifacts are in the folder: planningsuite-ear/target/ 
-  As there is a bug in the maven-war plugin, you cannot deploy the exploded archives, but you have to use the war and ear files instead: 
-
-* Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deploy folder
-* Copy idp/target/idp.war to your JBoss deploy folder.
-
-* NOTE: The Knowledge Browser depends on extra database objects to function properly.
-  If your database is set up for the first time, please:
-  * Edit the file planningsuite-ear/src/main/application/META-INF/persistence.xml and set hibernate.hbm2dll.auto to 'create'
-  * Generate plannginsuite-ear and deploy it to JBoss (like described above)
-  * Change hibernate.hbm2dll.auto back to 'update' (This is IMPORTANT, otherwise the database gets re-created with each start - and your data lost)
-  * Generate plannginsuite-ear once again and deploy it to JBoss 
+* NOTE: If your database is set up for the first time, you have to:
+  * Edit the file planningsuite-ear/src/main/application/META-INF/persistence.xml and set hibernate.hbm2dll.auto to _create_
+  * Generate plannginsuite-ear.ear and deploy it to JBoss (like described above)
+  * Change hibernate.hbm2dll.auto back to _update_ 
+    This is **important**, otherwise the database gets re-created with each start - and your data gets lost
+  * Generate plannginsuite-ear.ear once again and deploy it to JBoss 
   
-  This setting setups the database the right way.
-
 ***
 
 ### Install required programs 
+## FITS
 * Install FITS Tool from [http://code.google.com/p/fits](http://code.google.com/p/fits) .
 * Set environment variable FITS_HOME to install directory. 
 
-Next steps are only if you will use Minimee services .
-
-* Install all tools you want to use.
-* Configure them by editing the files miniMEE-tool-configs.xml and miniMEE-actions.xml in the directory minimee/src/main/resources/data/services/
-
+## Minimee
+Only necessary, if you want to use Minimee services
+* Install all tools you want to use on your server.
+* Configure tool and services in the files tool-configs.xml and actions-config.xml.
+  You can find examples in minimee/src/main/resources/data/services/
 ***
 
 ### Configure Plato
