@@ -1,4 +1,4 @@
-This page gives an overview on necessary changes to JBoss AS 7.x
+This page gives an overview on necessary changes to JBoss AS 7.1.x
 
 ## Which Version to use
 Download and install JBoss AS 7.1.0.Final. 
