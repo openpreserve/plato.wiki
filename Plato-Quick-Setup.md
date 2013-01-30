@@ -99,7 +99,7 @@ To setup the test server make a copy of the already configured main instance, re
   * jbossHomeTest: the path to your local JBoss server  used for testing
     Note: you can skip this parameter if you also skip all tests via _-DskipTests_
 
-* The generated artifacts are in the sub-folder: planningsuite-ear/target/ 
+* The generated artifacts are in the _target_ sub-folders of planningsuite-ear and idp
   You have to use the war and ear files. (you cannot deploy the exploded archives, because there is a bug in the maven-war plugin)
 
 * Copy planningsuite-ear/target/planningsuite-ear.ear to your JBoss deployments folder
