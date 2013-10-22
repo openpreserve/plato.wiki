@@ -45,13 +45,24 @@ tavernaserver.ssh.privatekey.password | *empty*     | Private key password
 tavernaserver.ssh.password            | *empty*     | Password
 tavernaserver.ssh.server.cleanup      | `false`     | Clean up files on server after each command
 
-
 ### Connector API
 Key | Default | Description
 ----|---------|------------
 repository.endpoint | `http://localhost` | Endpoint URL for the repository
 repository.user     | `admin`            | Username of the repository
 repository.password | `admin`            | Password of the repository
+
+### myExperiment
+MyExperiment contains preservation components for migration, characterisation and quality assurance. These can be used to define alternatives, migrate files and evaluate criteria.
+
+Key | Default | Description
+----|---------|------------
+myexperiment.rest.uri | `http://www.myexperiment.org/` | URI of default the myExperiment instance for preservation components
+
+### Minimee
+Key | Default | Description
+----|---------|------------
+minimee.home | | Path to the minimee installation directory
 
 ## IDP
 
@@ -66,9 +77,3 @@ Key | Default | Description
 ----|---------|------------
 recaptcha.publickey  | *A reCaptcha public key*  | Public key for the reCaptcha API
 recaptcha.privatekey | *A reCaptcha private key* | Private key for the reCaptcha API
-
-
-### Minimee
-Key | Default | Description
-----|---------|------------
-minimee.home | | path to the minimee installation directory
