@@ -37,6 +37,7 @@ If tavernaserver.ssh.fingerprint is specified, the fingerprint of the server is 
 Key | Default | Description
 ----|---------|------------
 tavernaserver.ssh.host                | `localhost` | Hostname of the server
+tavernaserver.ssh.port                | `22`        | Port of the server
 tavernaserver.ssh.command.timeout     | `600`       | Timeout for remote commands
 tavernaserver.ssh.user                | `plato`     | Username for authentication
 tavernaserver.ssh.fingerprint         | *empty*     | Server fingerprint to check, the check will be omitted if no fingerprint is specified
