@@ -25,6 +25,15 @@ mail.from      | `plato@localhost` | Email address used as sender when sending m
 mail.feedback  | `${mail.from}` | Email address where user feedback will be sent to
 mail.smtp.host | *emtpy* | SMTP server used for sending mails
 
+### Scout
+If you want to deploy triggers to Scout you have to configure the endpoint
+
+Key | Default | Description
+----|---------|------------
+watch.rest.uri | | address of the Scout endpoint to deploy triggers
+watch.rest.user | | user to connect to the endpoint
+watch.rest.password | | password of the user to connect to the endpoint
+
 ### Taverna server
 Planning experiments can be run on an external server over SSH. Plato will connect to the server with the provided username. The user can either be authenticated with a private key or password.
 
