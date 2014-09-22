@@ -85,5 +85,5 @@ mail.smtp.host | *emtpy* | SMTP server used for sending mails
 ### Recaptcha
 Key | Default | Description
 ----|---------|------------
-recaptcha.publickey  | *A reCaptcha public key*  | Public key for the reCaptcha API
-recaptcha.privatekey | *A reCaptcha private key* | Private key for the reCaptcha API
+recaptcha.publickey  | *empty*  | Public key for the reCaptcha API
+recaptcha.privatekey | *empty* | Private key for the reCaptcha API
