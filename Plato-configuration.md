@@ -67,7 +67,7 @@ MyExperiment contains preservation components for migration, characterisation an
 
 Key | Default | Description
 ----|---------|------------
-myexperiment.rest.uri | `http://www.myexperiment.org/` | URI of default the myExperiment instance for preservation components
+myexperiment.rest.uri | `http://www.myexperiment.org/` | URI of the myExperiment instance for preservation components
 
 ### Minimee
 Key | Default | Description
