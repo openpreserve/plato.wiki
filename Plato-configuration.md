@@ -48,6 +48,7 @@ Key | Default | Description
 tavernaserver.ssh.host                | `localhost` | Hostname of the server
 tavernaserver.ssh.port                | `22`        | Port of the server
 tavernaserver.ssh.command.timeout     | `600`       | Timeout for remote commands
+tavernaserver.ssh.command             | `$TAVERNA_HOME/executeworkflow.sh -inputdoc %%inputdoc%% -outputdoc %%outputdoc%% %%workflow%%`       | Taverna execution command
 tavernaserver.ssh.user                | `plato`     | Username for authentication
 tavernaserver.ssh.fingerprint         | *empty*     | Server fingerprint to check, the check will be omitted if no fingerprint is specified
 tavernaserver.ssh.privatekey.location | *empty*     | Private key location
