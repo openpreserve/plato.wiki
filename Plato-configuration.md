@@ -56,13 +56,6 @@ tavernaserver.ssh.privatekey.password | *empty*     | Private key password
 tavernaserver.ssh.password            | *empty*     | Password
 tavernaserver.ssh.server.cleanup      | `false`     | Clean up files on server after each command
 
-### Connector API
-Key | Default | Description
-----|---------|------------
-repository.endpoint | `http://localhost` | Endpoint URL for the repository
-repository.user     | `admin`            | Username of the repository
-repository.password | `admin`            | Password of the repository
-
 ### myExperiment
 MyExperiment contains preservation components for migration, characterisation and quality assurance. These can be used to define alternatives, migrate files and evaluate criteria.
 
